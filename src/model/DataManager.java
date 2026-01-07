@@ -93,4 +93,48 @@ public class DataManager {
         
         return doctors;
     }
+
+    // Import Appointment at the top if needed (or use model.Appointment)
+    // import model.Appointment; 
+
+    public java.util.ArrayList<model.Appointment> loadAppointments(String filename) {
+        java.util.ArrayList<model.Appointment> appointments = new java.util.ArrayList<>();
+        
+        try (java.io.BufferedReader br = new java.io.BufferedReader(new java.io.FileReader(filename))) {
+            String line;
+            // Skip the header row ("appointment_id,patient_id...")
+            br.readLine(); 
+            
+            while ((line = br.readLine()) != null) {
+                // Split by comma
+                String[] values = line.split(",");
+                
+                // Ensure we have enough data (Your CSV has 13 columns, we need the first 9 safely)
+                if (values.length >= 9) {
+                    // Mapping columns based on your CSV structure:
+                    // 0: A001 (ID)
+                    // 1: P001 (Patient)
+                    // 2: C001 (Clinician)
+                    // 4: 2025-09-20 (Date)
+                    // 5: 09:00 (Time)
+                    // 7: Routine Consultation (Type)
+                    // 8: Scheduled (Status)
+                    
+                    model.Appointment a = new model.Appointment(
+                        values[0].trim(), // ID
+                        values[1].trim(), // Patient
+                        values[2].trim(), // Clinician
+                        values[4].trim(), // Date
+                        values[5].trim(), // Time
+                        values[7].trim(), // Type
+                        values[8].trim()  // Status
+                    );
+                    appointments.add(a);
+                }
+            }
+        } catch (java.io.IOException e) {
+            System.err.println("Error reading appointments: " + e.getMessage());
+        }
+        return appointments;
+    }
 }

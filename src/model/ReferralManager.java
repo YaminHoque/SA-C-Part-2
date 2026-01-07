@@ -52,20 +52,14 @@ public class ReferralManager {
         System.out.println("Referral processed successfully for " + patient.getFirst_name());
     }
 
-    private void persistReferral(String content) {
-        // 1. Get the path to your User Home folder (Works on Mac & Windows)
-        String userHome = System.getProperty("user.home");
-        
-        // 2. Build a path to the Desktop
-        // Note: If you are on OneDrive/iCloud, it might be inside those folders, 
-        // but this usually lands right on your screen.
-        String desktopPath = userHome + "/Desktop/referral_output.txt";
-
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(desktopPath, true))) {
-            writer.write(content);
-            System.out.println("SUCCESS: Saved referral to: " + desktopPath); 
-        } catch (IOException e) {
-            System.err.println("Failed to save referral: " + e.getMessage());
-        }
+   // Internal helper to write to file
+   private void persistReferral(String content) {
+    // FIX: We explicitly save to "data/" so Main.java can find it!
+    try (BufferedWriter writer = new BufferedWriter(new FileWriter("data/referral_output.txt", true))) {
+        writer.write(content);
+        System.out.println("SUCCESS: Saved referral to data/referral_output.txt"); 
+    } catch (IOException e) {
+        System.err.println("Failed to save referral: " + e.getMessage());
     }
+}
 }
