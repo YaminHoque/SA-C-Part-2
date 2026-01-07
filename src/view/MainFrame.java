@@ -22,6 +22,18 @@ public class MainFrame extends JFrame {
     private JTable appointmentTable;
     private DefaultTableModel appointmentModel;
 
+    private JTable prescriptionTable;
+    private DefaultTableModel prescriptionModel;
+
+    private JTable referralTable;
+    private DefaultTableModel referralModel;
+    
+    private JTable facilityTable;
+    private DefaultTableModel facilityModel;
+    
+    private JTable staffTable;
+    private DefaultTableModel staffModel;
+
     public MainFrame() {
         // 1. Basic Window Setup
         setTitle("Hospital Management System");
@@ -36,6 +48,10 @@ public class MainFrame extends JFrame {
         tabbedPane.addTab("Patients", createPatientPanel());
         tabbedPane.addTab("Doctors", createDoctorPanel());
         tabbedPane.addTab("Appointments", createAppointmentPanel()); // NEW
+        tabbedPane.addTab("Prescriptions", createPrescriptionPanel());
+        tabbedPane.addTab("Referrals", createReferralPanel());
+        tabbedPane.addTab("Facilities", createFacilityPanel());
+        tabbedPane.addTab("Staff", createStaffPanel());
 
         add(tabbedPane, BorderLayout.CENTER);
     }
@@ -73,6 +89,42 @@ public class MainFrame extends JFrame {
         
         panel.add(new JScrollPane(appointmentTable), BorderLayout.CENTER);
         return panel;
+    }
+
+    private JPanel createPrescriptionPanel() {
+        JPanel panel = new JPanel(new BorderLayout());
+        String[] columns = {"Rx ID", "Patient", "Doctor", "Medication", "Dosage"};
+        prescriptionModel = new DefaultTableModel(columns, 0);
+        prescriptionTable = new JTable(prescriptionModel);
+        panel.add(new JScrollPane(prescriptionTable), BorderLayout.CENTER);
+        return panel;
+    }
+
+    private JPanel createReferralPanel() {
+        JPanel p = new JPanel(new BorderLayout());
+        String[] cols = {"ID", "Patient", "Ref. Clinician", "Date", "Urgency", "Status"};
+        referralModel = new DefaultTableModel(cols, 0);
+        referralTable = new JTable(referralModel);
+        p.add(new JScrollPane(referralTable), BorderLayout.CENTER);
+        return p;
+    }
+
+    private JPanel createFacilityPanel() {
+        JPanel p = new JPanel(new BorderLayout());
+        String[] cols = {"ID", "Name", "Type", "Address"};
+        facilityModel = new DefaultTableModel(cols, 0);
+        facilityTable = new JTable(facilityModel);
+        p.add(new JScrollPane(facilityTable), BorderLayout.CENTER);
+        return p;
+    }
+
+    private JPanel createStaffPanel() {
+        JPanel p = new JPanel(new BorderLayout());
+        String[] cols = {"ID", "Name", "Role", "Department"};
+        staffModel = new DefaultTableModel(cols, 0);
+        staffTable = new JTable(staffModel);
+        p.add(new JScrollPane(staffTable), BorderLayout.CENTER);
+        return p;
     }
 
     // --- DATA LOADERS ---
@@ -118,5 +170,29 @@ public class MainFrame extends JFrame {
                 a.getStatus()
             });
         }
+    }
+
+    public void setPrescriptionData(java.util.ArrayList<model.Prescription> prescriptions) {
+        prescriptionModel.setRowCount(0);
+        for (model.Prescription p : prescriptions) {
+            prescriptionModel.addRow(new Object[]{
+                p.getPrescriptionId(), p.getPatientId(), p.getClinicianId(), p.getMedication(), p.getDosage()
+            });
+        }
+    }
+
+    public void setReferralData(java.util.ArrayList<model.Referral> list) {
+        referralModel.setRowCount(0);
+        for (model.Referral r : list) referralModel.addRow(new Object[]{r.getReferralId(), r.getPatientId(), r.getReferringClinicianId(), r.getDate(), r.getUrgency(), r.getStatus()});
+    }
+
+    public void setFacilityData(java.util.ArrayList<model.Facility> list) {
+        facilityModel.setRowCount(0);
+        for (model.Facility f : list) facilityModel.addRow(new Object[]{f.getFacilityId(), f.getName(), f.getType(), f.getAddress()});
+    }
+
+    public void setStaffData(java.util.ArrayList<model.Staff> list) {
+        staffModel.setRowCount(0);
+        for (model.Staff s : list) staffModel.addRow(new Object[]{s.getStaffId(), s.getName(), s.getRole(), s.getDepartment()});
     }
 }

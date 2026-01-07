@@ -1,0 +1,41 @@
+commit aa4485fe8d09a6a60541826fe79d133656c2f7c3
+Author: YaminHoque <yaminhoque786@gmail.com>
+Date:   Wed Jan 7 14:59:44 2026 +0000
+
+    Implemented Appointments tab and fixed Referral file path
+
+commit c17126a5368a8aa6716e93e8fa8f436324a57fb4
+Author: YaminHoque <yaminhoque786@gmail.com>
+Date:   Wed Jan 7 13:39:57 2026 +0000
+
+    Final integration and cleanup
+
+commit fec9631cf9776d522e49a0daa7bfd5aef18efe1a
+Author: YaminHoque <yaminhoque786@gmail.com>
+Date:   Wed Jan 7 13:39:19 2026 +0000
+
+    Added MainFrame GUI with Tabs and Tables
+
+commit da0737a1e0c9b3426c9200c25cd9fb89168fbe77
+Author: YaminHoque <yaminhoque786@gmail.com>
+Date:   Wed Jan 7 13:38:39 2026 +0000
+
+    Implemented Singleton Pattern for Referral System and updated Main
+
+commit e85f6ed30aa1899260586ff5f22b0ce83183532d
+Author: YaminHoque <yaminhoque786@gmail.com>
+Date:   Wed Jan 7 13:38:10 2026 +0000
+
+    Implemented DataManager to parse CSV files
+
+commit 07fb7573038677f4bcc02a16340d4f9936434918
+Author: YaminHoque <yaminhoque786@gmail.com>
+Date:   Wed Jan 7 13:37:50 2026 +0000
+
+    Initial commit: Created core Model classes (Patient, Doctor, Specialist)
+
+commit e2067a61a68110cbc98628ea3519b657304ffa97
+Author: Yamin Hoque <mahmud@Yamins-MacBook-Pro-2.local>
+Date:   Mon Jan 5 14:43:14 2026 +0000
+
+    Initial commit: Project structure setup

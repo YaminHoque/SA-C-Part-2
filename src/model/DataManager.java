@@ -137,4 +137,89 @@ public class DataManager {
         }
         return appointments;
     }
+
+    // --- PASTE THIS AT THE BOTTOM OF DataManager.java ---
+    
+    public java.util.ArrayList<model.Prescription> loadPrescriptions(String filename) {
+        java.util.ArrayList<model.Prescription> prescriptions = new java.util.ArrayList<>();
+        
+        try (java.io.BufferedReader br = new java.io.BufferedReader(new java.io.FileReader(filename))) {
+            String line;
+            br.readLine(); // Skip header
+            
+            while ((line = br.readLine()) != null) {
+                String[] values = line.split(",");
+                
+                // Your CSV has 15 columns. We need to be safe.
+                if (values.length >= 13) {
+                    model.Prescription p = new model.Prescription(
+                        values[0].trim(),  // prescription_id
+                        values[1].trim(),  // patient_id
+                        values[2].trim(),  // clinician_id
+                        values[4].trim(),  // prescription_date (Index 4 based on your file)
+                        values[5].trim(),  // medication_name (Index 5)
+                        values[6].trim(),  // dosage (Index 6)
+                        values[12].trim()  // status (Index 12)
+                    );
+                    prescriptions.add(p);
+                }
+            }
+        } catch (java.io.IOException e) {
+            System.err.println("Error reading prescriptions: " + e.getMessage());
+        }
+        return prescriptions;
+    }
+
+    // --- INSERT THESE AT THE BOTTOM OF DataManager.java ---
+
+    // 1. Load Referrals
+ // --- INSERT THESE AT THE BOTTOM OF DataManager.java ---
+
+    // 1. Load Referrals
+    public java.util.ArrayList<model.Referral> loadReferrals(String filename) {
+        java.util.ArrayList<model.Referral> list = new java.util.ArrayList<>();
+        try (java.io.BufferedReader br = new java.io.BufferedReader(new java.io.FileReader(filename))) {
+            String line;
+            br.readLine(); // Skip header
+            while ((line = br.readLine()) != null) {
+                String[] v = line.split(",");
+                if (v.length >= 12) { // Safety check
+                    list.add(new model.Referral(v[0].trim(), v[1].trim(), v[2].trim(), v[6].trim(), v[7].trim(), v[11].trim()));
+                }
+            }
+        } catch (java.io.IOException e) { System.err.println("Error loading referrals: " + e.getMessage()); }
+        return list;
+    }
+
+    // 2. Load Facilities
+    public java.util.ArrayList<model.Facility> loadFacilities(String filename) {
+        java.util.ArrayList<model.Facility> list = new java.util.ArrayList<>();
+        try (java.io.BufferedReader br = new java.io.BufferedReader(new java.io.FileReader(filename))) {
+            String line;
+            br.readLine(); 
+            while ((line = br.readLine()) != null) {
+                String[] v = line.split(",");
+                if (v.length >= 4) {
+                    list.add(new model.Facility(v[0].trim(), v[1].trim(), v[2].trim(), v[3].trim()));
+                }
+            }
+        } catch (java.io.IOException e) { System.err.println("Error loading facilities: " + e.getMessage()); }
+        return list;
+    }
+
+    // 3. Load Staff
+    public java.util.ArrayList<model.Staff> loadStaff(String filename) {
+        java.util.ArrayList<model.Staff> list = new java.util.ArrayList<>();
+        try (java.io.BufferedReader br = new java.io.BufferedReader(new java.io.FileReader(filename))) {
+            String line;
+            br.readLine(); 
+            while ((line = br.readLine()) != null) {
+                String[] v = line.split(",");
+                if (v.length >= 5) {
+                    list.add(new model.Staff(v[0].trim(), v[1].trim(), v[2].trim(), v[3].trim(), v[4].trim()));
+                }
+            }
+        } catch (java.io.IOException e) { System.err.println("Error loading staff: " + e.getMessage()); }
+        return list;
+    }
 }
