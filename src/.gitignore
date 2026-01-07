@@ -1,0 +1,13 @@
+# Compiled class file
+*.class
+
+# Log files
+*.log
+
+# Package Files
+*.jar
+*.war
+*.zip
+
+# Virtual Machine Crash Logs
+hs_err_pid*
